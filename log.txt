@@ -1,0 +1,922 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.13, pytest-7.4.0, pluggy-1.2.0 -- /usr/local/bin/python3.11
+cachedir: .pytest_cache
+rootdir: /app
+plugins: cov-4.1.0, anyio-3.7.1
+collecting ... collected 60 items
+
+app/tests/api/api_v1/test_items.py::test_create_item PASSED              [  1%]
+app/tests/api/api_v1/test_items.py::test_read_item PASSED                [  3%]
+app/tests/api/api_v1/test_login.py::test_get_access_token PASSED         [  5%]
+app/tests/api/api_v1/test_login.py::test_use_access_token PASSED         [  6%]
+app/tests/api/api_v1/test_sessions.py::TestSessionAPI::test_create_session_success PASSED [  8%]
+app/tests/api/api_v1/test_sessions.py::TestSessionAPI::test_get_all_sessions FAILED [ 10%]
+app/tests/api/api_v1/test_sessions.py::TestSessionAPI::test_get_sessions_with_pagination FAILED [ 11%]
+app/tests/api/api_v1/test_sessions.py::TestSessionAPI::test_create_session_validation_empty_username PASSED [ 13%]
+app/tests/api/api_v1/test_sessions.py::TestSessionAPI::test_create_session_validation_missing_username PASSED [ 15%]
+app/tests/api/api_v1/test_sessions.py::TestSessionAPI::test_create_session_username_normalization PASSED [ 16%]
+app/tests/api/api_v1/test_sessions.py::TestSessionAPI::test_get_session_success PASSED [ 18%]
+app/tests/api/api_v1/test_sessions.py::TestSessionAPI::test_get_session_not_found PASSED [ 20%]
+app/tests/api/api_v1/test_sessions.py::TestChatMessageAPI::test_add_message_success FAILED [ 21%]
+app/tests/api/api_v1/test_sessions.py::TestChatMessageAPI::test_add_message_invalid_role PASSED [ 23%]
+app/tests/api/api_v1/test_sessions.py::TestChatMessageAPI::test_add_message_empty_content PASSED [ 25%]
+app/tests/api/api_v1/test_sessions.py::TestChatMessageAPI::test_add_message_whitespace_content PASSED [ 26%]
+app/tests/api/api_v1/test_sessions.py::TestChatMessageAPI::test_add_message_content_too_long PASSED [ 28%]
+app/tests/api/api_v1/test_sessions.py::TestChatMessageAPI::test_add_message_session_not_found PASSED [ 30%]
+app/tests/api/api_v1/test_sessions.py::TestChatMessageAPI::test_get_messages_success FAILED [ 31%]
+app/tests/api/api_v1/test_sessions.py::TestChatMessageAPI::test_get_messages_session_not_found PASSED [ 33%]
+app/tests/api/api_v1/test_sessions.py::TestChatMessageAPI::test_get_messages_empty_session PASSED [ 35%]
+app/tests/api/api_v1/test_sessions.py::TestChatMessageAPI::test_content_normalization FAILED [ 36%]
+app/tests/api/api_v1/test_sessions.py::TestEdgeCases::test_concurrent_session_creation PASSED [ 38%]
+app/tests/api/api_v1/test_sessions.py::TestEdgeCases::test_large_message_content FAILED [ 40%]
+app/tests/api/api_v1/test_sessions.py::TestEdgeCases::test_special_characters_in_content FAILED [ 41%]
+app/tests/api/api_v1/test_users.py::test_get_users_superuser_me PASSED   [ 43%]
+app/tests/api/api_v1/test_users.py::test_get_users_normal_user_me PASSED [ 45%]
+app/tests/api/api_v1/test_users.py::test_create_user_new_email PASSED    [ 46%]
+app/tests/api/api_v1/test_users.py::test_get_existing_user PASSED        [ 48%]
+app/tests/api/api_v1/test_users.py::test_create_user_existing_username PASSED [ 50%]
+app/tests/api/api_v1/test_users.py::test_create_user_by_normal_user PASSED [ 51%]
+app/tests/api/api_v1/test_users.py::test_retrieve_users PASSED           [ 53%]
+app/tests/crud/test_item.py::test_create_item PASSED                     [ 55%]
+app/tests/crud/test_item.py::test_get_item PASSED                        [ 56%]
+app/tests/crud/test_item.py::test_update_item PASSED                     [ 58%]
+app/tests/crud/test_item.py::test_delete_item PASSED                     [ 60%]
+app/tests/crud/test_user.py::test_create_user PASSED                     [ 61%]
+app/tests/crud/test_user.py::test_authenticate_user PASSED               [ 63%]
+app/tests/crud/test_user.py::test_not_authenticate_user PASSED           [ 65%]
+app/tests/crud/test_user.py::test_check_if_user_is_active PASSED         [ 66%]
+app/tests/crud/test_user.py::test_check_if_user_is_active_inactive PASSED [ 68%]
+app/tests/crud/test_user.py::test_check_if_user_is_superuser PASSED      [ 70%]
+app/tests/crud/test_user.py::test_check_if_user_is_superuser_normal_user PASSED [ 71%]
+app/tests/crud/test_user.py::test_get_user PASSED                        [ 73%]
+app/tests/crud/test_user.py::test_update_user PASSED                     [ 75%]
+app/tests/schema/test_chat_message.py::TestChatMessage::test_valid_chat_message FAILED [ 76%]
+app/tests/schema/test_chat_message.py::TestChatMessage::test_valid_assistant_role PASSED [ 78%]
+app/tests/schema/test_chat_message.py::TestChatMessage::test_invalid_role PASSED [ 80%]
+app/tests/schema/test_chat_message.py::TestChatMessage::test_empty_content PASSED [ 81%]
+app/tests/schema/test_chat_message.py::TestChatMessage::test_whitespace_only_content PASSED [ 83%]
+app/tests/schema/test_chat_message.py::TestChatMessage::test_content_too_long PASSED [ 85%]
+app/tests/schema/test_chat_message.py::TestChatMessage::test_content_normalization PASSED [ 86%]
+app/tests/schema/test_chat_message.py::TestChatMessage::test_custom_timestamp FAILED [ 88%]
+app/tests/schema/test_chat_message.py::TestChatResponse::test_valid_chat_response PASSED [ 90%]
+app/tests/schema/test_chat_message.py::TestChatResponse::test_empty_messages PASSED [ 91%]
+app/tests/settings/test_settings.py::test_mandatory_and_defaults PASSED  [ 93%]
+app/tests/settings/test_settings.py::test_assemble_db_connection PASSED  [ 95%]
+app/tests/settings/test_settings.py::test_backend_cors_origins PASSED    [ 96%]
+app/tests/settings/test_settings.py::test_email_enabled PASSED           [ 98%]
+app/tests/api/api_v1/test_sessions.py::TestSessionAPI::test_get_all_sessions FAILED [ 98%]
+
+=================================== FAILURES ===================================
+_____________________ TestSessionAPI.test_get_all_sessions _____________________
+
+self = <app.tests.api.api_v1.test_sessions.TestSessionAPI object at 0xf01e0e166850>
+client = <starlette.testclient.TestClient object at 0xf01e0e313410>
+
+    def test_get_all_sessions(self, client: TestClient):
+        """Test getting all sessions"""
+        # Create multiple sessions
+        client.post("/api/v1/sessions", json={"session_user": "user1"})
+        client.post("/api/v1/sessions", json={"session_user": "user2"})
+    
+        response = client.get("/api/v1/sessions")
+    
+        assert response.status_code == 200
+        data = response.json()
+>       assert len(data) == 2
+E       AssertionError: assert 3 == 2
+E        +  where 3 = len([{'created_at': '2025-09-17T07:37:27.224399Z', 'session_id': 1, 'session_user': 'test_user'}, {'created_at': '2025-09-17T07:37:27.226390Z', 'session_id': 2, 'session_user': 'user1'}, {'created_at': '2025-09-17T07:37:27.227650Z', 'session_id': 3, 'session_user': 'user2'}])
+
+app/tests/api/api_v1/test_sessions.py:33: AssertionError
+_______________ TestSessionAPI.test_get_sessions_with_pagination _______________
+
+self = <app.tests.api.api_v1.test_sessions.TestSessionAPI object at 0xf01e0e164190>
+client = <starlette.testclient.TestClient object at 0xf01e0e313410>
+
+    def test_get_sessions_with_pagination(self, client: TestClient):
+        """Test pagination for sessions"""
+        # Create 5 sessions
+        for i in range(5):
+            client.post("/api/v1/sessions", json={"session_user": f"user{i}"})
+    
+        # Test pagination
+        response = client.get("/api/v1/sessions?skip=2&limit=2")
+    
+        assert response.status_code == 200
+        data = response.json()
+        assert len(data) == 2
+        assert data[0]["session_user"] == "user2"
+>       assert data[1]["session_user"] == "user3"
+E       AssertionError: assert 'user0' == 'user3'
+E         - user3
+E         ?     ^
+E         + user0
+E         ?     ^
+
+app/tests/api/api_v1/test_sessions.py:50: AssertionError
+_________________ TestChatMessageAPI.test_add_message_success __________________
+
+self = <app.tests.api.api_v1.test_sessions.TestChatMessageAPI object at 0xf01e0e14d490>
+client = <starlette.testclient.TestClient object at 0xf01e0e313410>
+
+    def test_add_message_success(self, client: TestClient):
+        """Test successful message addition"""
+        # Create a session first
+        create_response = client.post(
+            "/api/v1/sessions",
+            json={"session_user": "test_user"}
+        )
+        session_id = create_response.json()["session_id"]
+    
+        # Add a message
+>       response = client.post(
+            f"/api/v1/sessions/{session_id}/messages",
+            json={"role": "user", "content": "Hello, world!"}
+        )
+
+app/tests/api/api_v1/test_sessions.py:120: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.11/site-packages/starlette/testclient.py:590: in post
+    return super().post(
+/usr/local/lib/python3.11/site-packages/httpx/_client.py:1132: in post
+    return self.request(
+/usr/local/lib/python3.11/site-packages/starlette/testclient.py:465: in request
+    return super().request(
+/usr/local/lib/python3.11/site-packages/httpx/_client.py:814: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+/usr/local/lib/python3.11/site-packages/httpx/_client.py:901: in send
+    response = self._send_handling_auth(
+/usr/local/lib/python3.11/site-packages/httpx/_client.py:929: in _send_handling_auth
+    response = self._send_handling_redirects(
+/usr/local/lib/python3.11/site-packages/httpx/_client.py:966: in _send_handling_redirects
+    response = self._send_single_request(request)
+/usr/local/lib/python3.11/site-packages/httpx/_client.py:1002: in _send_single_request
+    response = transport.handle_request(request)
+/usr/local/lib/python3.11/site-packages/starlette/testclient.py:342: in handle_request
+    raise exc
+/usr/local/lib/python3.11/site-packages/starlette/testclient.py:339: in handle_request
+    portal.call(self.app, scope, receive, send)
+/usr/local/lib/python3.11/site-packages/anyio/from_thread.py:277: in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+/usr/local/lib/python3.11/concurrent/futures/_base.py:456: in result
+    return self.__get_result()
+/usr/local/lib/python3.11/concurrent/futures/_base.py:401: in __get_result
+    raise self._exception
+/usr/local/lib/python3.11/site-packages/anyio/from_thread.py:217: in _call_func
+    retval = await retval
+/usr/local/lib/python3.11/site-packages/fastapi/applications.py:289: in __call__
+    await super().__call__(scope, receive, send)
+/usr/local/lib/python3.11/site-packages/starlette/applications.py:122: in __call__
+    await self.middleware_stack(scope, receive, send)
+/usr/local/lib/python3.11/site-packages/starlette/middleware/errors.py:184: in __call__
+    raise exc
+/usr/local/lib/python3.11/site-packages/starlette/middleware/errors.py:162: in __call__
+    await self.app(scope, receive, _send)
+/usr/local/lib/python3.11/site-packages/starlette/middleware/cors.py:83: in __call__
+    await self.app(scope, receive, send)
+/usr/local/lib/python3.11/site-packages/starlette/middleware/exceptions.py:79: in __call__
+    raise exc
+/usr/local/lib/python3.11/site-packages/starlette/middleware/exceptions.py:68: in __call__
+    await self.app(scope, receive, sender)
+/usr/local/lib/python3.11/site-packages/fastapi/middleware/asyncexitstack.py:20: in __call__
+    raise e
+/usr/local/lib/python3.11/site-packages/fastapi/middleware/asyncexitstack.py:17: in __call__
+    await self.app(scope, receive, send)
+/usr/local/lib/python3.11/site-packages/starlette/routing.py:718: in __call__
+    await route.handle(scope, receive, send)
+/usr/local/lib/python3.11/site-packages/starlette/routing.py:276: in handle
+    await self.app(scope, receive, send)
+/usr/local/lib/python3.11/site-packages/starlette/routing.py:66: in app
+    response = await func(request)
+/usr/local/lib/python3.11/site-packages/fastapi/routing.py:291: in app
+    content = await serialize_response(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    async def serialize_response(
+        *,
+        field: Optional[ModelField] = None,
+        response_content: Any,
+        include: Optional[IncEx] = None,
+        exclude: Optional[IncEx] = None,
+        by_alias: bool = True,
+        exclude_unset: bool = False,
+        exclude_defaults: bool = False,
+        exclude_none: bool = False,
+        is_coroutine: bool = True,
+    ) -> Any:
+        if field:
+            errors = []
+            if not hasattr(field, "serialize"):
+                # pydantic v1
+                response_content = _prepare_response_content(
+                    response_content,
+                    exclude_unset=exclude_unset,
+                    exclude_defaults=exclude_defaults,
+                    exclude_none=exclude_none,
+                )
+            if is_coroutine:
+                value, errors_ = field.validate(response_content, {}, loc=("response",))
+            else:
+                value, errors_ = await run_in_threadpool(
+                    field.validate, response_content, {}, loc=("response",)
+                )
+            if isinstance(errors_, list):
+                errors.extend(errors_)
+            elif errors_:
+                errors.append(errors_)
+            if errors:
+>               raise ResponseValidationError(
+                    errors=_normalize_errors(errors), body=response_content
+                )
+E               fastapi.exceptions.ResponseValidationError
+
+/usr/local/lib/python3.11/site-packages/fastapi/routing.py:154: ResponseValidationError
+_________________ TestChatMessageAPI.test_get_messages_success _________________
+
+self = <app.tests.api.api_v1.test_sessions.TestChatMessageAPI object at 0xf01e0e1585d0>
+client = <starlette.testclient.TestClient object at 0xf01e0e313410>
+
+    def test_get_messages_success(self, client: TestClient):
+        """Test successful message retrieval"""
+        # Create a session
+        create_response = client.post(
+            "/api/v1/sessions",
+            json={"session_user": "test_user"}
+        )
+        session_id = create_response.json()["session_id"]
+    
+        # Add multiple messages
+>       client.post(
+            f"/api/v1/sessions/{session_id}/messages",
+            json={"role": "user", "content": "Hello"}
+        )
+
+app/tests/api/api_v1/test_sessions.py:224: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.11/site-packages/starlette/testclient.py:590: in post
+    return super().post(
+/usr/local/lib/python3.11/site-packages/httpx/_client.py:1132: in post
+    return self.request(
+/usr/local/lib/python3.11/site-packages/starlette/testclient.py:465: in request
+    return super().request(
+/usr/local/lib/python3.11/site-packages/httpx/_client.py:814: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+/usr/local/lib/python3.11/site-packages/httpx/_client.py:901: in send
+    response = self._send_handling_auth(
+/usr/local/lib/python3.11/site-packages/httpx/_client.py:929: in _send_handling_auth
+    response = self._send_handling_redirects(
+/usr/local/lib/python3.11/site-packages/httpx/_client.py:966: in _send_handling_redirects
+    response = self._send_single_request(request)
+/usr/local/lib/python3.11/site-packages/httpx/_client.py:1002: in _send_single_request
+    response = transport.handle_request(request)
+/usr/local/lib/python3.11/site-packages/starlette/testclient.py:342: in handle_request
+    raise exc
+/usr/local/lib/python3.11/site-packages/starlette/testclient.py:339: in handle_request
+    portal.call(self.app, scope, receive, send)
+/usr/local/lib/python3.11/site-packages/anyio/from_thread.py:277: in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+/usr/local/lib/python3.11/concurrent/futures/_base.py:456: in result
+    return self.__get_result()
+/usr/local/lib/python3.11/concurrent/futures/_base.py:401: in __get_result
+    raise self._exception
+/usr/local/lib/python3.11/site-packages/anyio/from_thread.py:217: in _call_func
+    retval = await retval
+/usr/local/lib/python3.11/site-packages/fastapi/applications.py:289: in __call__
+    await super().__call__(scope, receive, send)
+/usr/local/lib/python3.11/site-packages/starlette/applications.py:122: in __call__
+    await self.middleware_stack(scope, receive, send)
+/usr/local/lib/python3.11/site-packages/starlette/middleware/errors.py:184: in __call__
+    raise exc
+/usr/local/lib/python3.11/site-packages/starlette/middleware/errors.py:162: in __call__
+    await self.app(scope, receive, _send)
+/usr/local/lib/python3.11/site-packages/starlette/middleware/cors.py:83: in __call__
+    await self.app(scope, receive, send)
+/usr/local/lib/python3.11/site-packages/starlette/middleware/exceptions.py:79: in __call__
+    raise exc
+/usr/local/lib/python3.11/site-packages/starlette/middleware/exceptions.py:68: in __call__
+    await self.app(scope, receive, sender)
+/usr/local/lib/python3.11/site-packages/fastapi/middleware/asyncexitstack.py:20: in __call__
+    raise e
+/usr/local/lib/python3.11/site-packages/fastapi/middleware/asyncexitstack.py:17: in __call__
+    await self.app(scope, receive, send)
+/usr/local/lib/python3.11/site-packages/starlette/routing.py:718: in __call__
+    await route.handle(scope, receive, send)
+/usr/local/lib/python3.11/site-packages/starlette/routing.py:276: in handle
+    await self.app(scope, receive, send)
+/usr/local/lib/python3.11/site-packages/starlette/routing.py:66: in app
+    response = await func(request)
+/usr/local/lib/python3.11/site-packages/fastapi/routing.py:291: in app
+    content = await serialize_response(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    async def serialize_response(
+        *,
+        field: Optional[ModelField] = None,
+        response_content: Any,
+        include: Optional[IncEx] = None,
+        exclude: Optional[IncEx] = None,
+        by_alias: bool = True,
+        exclude_unset: bool = False,
+        exclude_defaults: bool = False,
+        exclude_none: bool = False,
+        is_coroutine: bool = True,
+    ) -> Any:
+        if field:
+            errors = []
+            if not hasattr(field, "serialize"):
+                # pydantic v1
+                response_content = _prepare_response_content(
+                    response_content,
+                    exclude_unset=exclude_unset,
+                    exclude_defaults=exclude_defaults,
+                    exclude_none=exclude_none,
+                )
+            if is_coroutine:
+                value, errors_ = field.validate(response_content, {}, loc=("response",))
+            else:
+                value, errors_ = await run_in_threadpool(
+                    field.validate, response_content, {}, loc=("response",)
+                )
+            if isinstance(errors_, list):
+                errors.extend(errors_)
+            elif errors_:
+                errors.append(errors_)
+            if errors:
+>               raise ResponseValidationError(
+                    errors=_normalize_errors(errors), body=response_content
+                )
+E               fastapi.exceptions.ResponseValidationError
+
+/usr/local/lib/python3.11/site-packages/fastapi/routing.py:154: ResponseValidationError
+________________ TestChatMessageAPI.test_content_normalization _________________
+
+self = <app.tests.api.api_v1.test_sessions.TestChatMessageAPI object at 0xf01e0e15bc50>
+client = <starlette.testclient.TestClient object at 0xf01e0e313410>
+
+    def test_content_normalization(self, client: TestClient):
+        """Test content normalization in messages"""
+        # Create a session
+        create_response = client.post(
+            "/api/v1/sessions",
+            json={"session_user": "test_user"}
+        )
+        session_id = create_response.json()["session_id"]
+    
+        # Add message with whitespace
+>       response = client.post(
+            f"/api/v1/sessions/{session_id}/messages",
+            json={"role": "user", "content": "  Hello, world!  "}
+        )
+
+app/tests/api/api_v1/test_sessions.py:277: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.11/site-packages/starlette/testclient.py:590: in post
+    return super().post(
+/usr/local/lib/python3.11/site-packages/httpx/_client.py:1132: in post
+    return self.request(
+/usr/local/lib/python3.11/site-packages/starlette/testclient.py:465: in request
+    return super().request(
+/usr/local/lib/python3.11/site-packages/httpx/_client.py:814: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+/usr/local/lib/python3.11/site-packages/httpx/_client.py:901: in send
+    response = self._send_handling_auth(
+/usr/local/lib/python3.11/site-packages/httpx/_client.py:929: in _send_handling_auth
+    response = self._send_handling_redirects(
+/usr/local/lib/python3.11/site-packages/httpx/_client.py:966: in _send_handling_redirects
+    response = self._send_single_request(request)
+/usr/local/lib/python3.11/site-packages/httpx/_client.py:1002: in _send_single_request
+    response = transport.handle_request(request)
+/usr/local/lib/python3.11/site-packages/starlette/testclient.py:342: in handle_request
+    raise exc
+/usr/local/lib/python3.11/site-packages/starlette/testclient.py:339: in handle_request
+    portal.call(self.app, scope, receive, send)
+/usr/local/lib/python3.11/site-packages/anyio/from_thread.py:277: in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+/usr/local/lib/python3.11/concurrent/futures/_base.py:456: in result
+    return self.__get_result()
+/usr/local/lib/python3.11/concurrent/futures/_base.py:401: in __get_result
+    raise self._exception
+/usr/local/lib/python3.11/site-packages/anyio/from_thread.py:217: in _call_func
+    retval = await retval
+/usr/local/lib/python3.11/site-packages/fastapi/applications.py:289: in __call__
+    await super().__call__(scope, receive, send)
+/usr/local/lib/python3.11/site-packages/starlette/applications.py:122: in __call__
+    await self.middleware_stack(scope, receive, send)
+/usr/local/lib/python3.11/site-packages/starlette/middleware/errors.py:184: in __call__
+    raise exc
+/usr/local/lib/python3.11/site-packages/starlette/middleware/errors.py:162: in __call__
+    await self.app(scope, receive, _send)
+/usr/local/lib/python3.11/site-packages/starlette/middleware/cors.py:83: in __call__
+    await self.app(scope, receive, send)
+/usr/local/lib/python3.11/site-packages/starlette/middleware/exceptions.py:79: in __call__
+    raise exc
+/usr/local/lib/python3.11/site-packages/starlette/middleware/exceptions.py:68: in __call__
+    await self.app(scope, receive, sender)
+/usr/local/lib/python3.11/site-packages/fastapi/middleware/asyncexitstack.py:20: in __call__
+    raise e
+/usr/local/lib/python3.11/site-packages/fastapi/middleware/asyncexitstack.py:17: in __call__
+    await self.app(scope, receive, send)
+/usr/local/lib/python3.11/site-packages/starlette/routing.py:718: in __call__
+    await route.handle(scope, receive, send)
+/usr/local/lib/python3.11/site-packages/starlette/routing.py:276: in handle
+    await self.app(scope, receive, send)
+/usr/local/lib/python3.11/site-packages/starlette/routing.py:66: in app
+    response = await func(request)
+/usr/local/lib/python3.11/site-packages/fastapi/routing.py:291: in app
+    content = await serialize_response(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    async def serialize_response(
+        *,
+        field: Optional[ModelField] = None,
+        response_content: Any,
+        include: Optional[IncEx] = None,
+        exclude: Optional[IncEx] = None,
+        by_alias: bool = True,
+        exclude_unset: bool = False,
+        exclude_defaults: bool = False,
+        exclude_none: bool = False,
+        is_coroutine: bool = True,
+    ) -> Any:
+        if field:
+            errors = []
+            if not hasattr(field, "serialize"):
+                # pydantic v1
+                response_content = _prepare_response_content(
+                    response_content,
+                    exclude_unset=exclude_unset,
+                    exclude_defaults=exclude_defaults,
+                    exclude_none=exclude_none,
+                )
+            if is_coroutine:
+                value, errors_ = field.validate(response_content, {}, loc=("response",))
+            else:
+                value, errors_ = await run_in_threadpool(
+                    field.validate, response_content, {}, loc=("response",)
+                )
+            if isinstance(errors_, list):
+                errors.extend(errors_)
+            elif errors_:
+                errors.append(errors_)
+            if errors:
+>               raise ResponseValidationError(
+                    errors=_normalize_errors(errors), body=response_content
+                )
+E               fastapi.exceptions.ResponseValidationError
+
+/usr/local/lib/python3.11/site-packages/fastapi/routing.py:154: ResponseValidationError
+___________________ TestEdgeCases.test_large_message_content ___________________
+
+self = <app.tests.api.api_v1.test_sessions.TestEdgeCases object at 0xf01e0e165010>
+client = <starlette.testclient.TestClient object at 0xf01e0e313410>
+
+    def test_large_message_content(self, client: TestClient):
+        """Test message with maximum allowed content length"""
+        # Create a session
+        create_response = client.post(
+            "/api/v1/sessions",
+            json={"session_user": "test_user"}
+        )
+        session_id = create_response.json()["session_id"]
+    
+        # Add message with maximum content length
+        max_content = "x" * 1000
+>       response = client.post(
+            f"/api/v1/sessions/{session_id}/messages",
+            json={"role": "user", "content": max_content}
+        )
+
+app/tests/api/api_v1/test_sessions.py:319: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.11/site-packages/starlette/testclient.py:590: in post
+    return super().post(
+/usr/local/lib/python3.11/site-packages/httpx/_client.py:1132: in post
+    return self.request(
+/usr/local/lib/python3.11/site-packages/starlette/testclient.py:465: in request
+    return super().request(
+/usr/local/lib/python3.11/site-packages/httpx/_client.py:814: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+/usr/local/lib/python3.11/site-packages/httpx/_client.py:901: in send
+    response = self._send_handling_auth(
+/usr/local/lib/python3.11/site-packages/httpx/_client.py:929: in _send_handling_auth
+    response = self._send_handling_redirects(
+/usr/local/lib/python3.11/site-packages/httpx/_client.py:966: in _send_handling_redirects
+    response = self._send_single_request(request)
+/usr/local/lib/python3.11/site-packages/httpx/_client.py:1002: in _send_single_request
+    response = transport.handle_request(request)
+/usr/local/lib/python3.11/site-packages/starlette/testclient.py:342: in handle_request
+    raise exc
+/usr/local/lib/python3.11/site-packages/starlette/testclient.py:339: in handle_request
+    portal.call(self.app, scope, receive, send)
+/usr/local/lib/python3.11/site-packages/anyio/from_thread.py:277: in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+/usr/local/lib/python3.11/concurrent/futures/_base.py:456: in result
+    return self.__get_result()
+/usr/local/lib/python3.11/concurrent/futures/_base.py:401: in __get_result
+    raise self._exception
+/usr/local/lib/python3.11/site-packages/anyio/from_thread.py:217: in _call_func
+    retval = await retval
+/usr/local/lib/python3.11/site-packages/fastapi/applications.py:289: in __call__
+    await super().__call__(scope, receive, send)
+/usr/local/lib/python3.11/site-packages/starlette/applications.py:122: in __call__
+    await self.middleware_stack(scope, receive, send)
+/usr/local/lib/python3.11/site-packages/starlette/middleware/errors.py:184: in __call__
+    raise exc
+/usr/local/lib/python3.11/site-packages/starlette/middleware/errors.py:162: in __call__
+    await self.app(scope, receive, _send)
+/usr/local/lib/python3.11/site-packages/starlette/middleware/cors.py:83: in __call__
+    await self.app(scope, receive, send)
+/usr/local/lib/python3.11/site-packages/starlette/middleware/exceptions.py:79: in __call__
+    raise exc
+/usr/local/lib/python3.11/site-packages/starlette/middleware/exceptions.py:68: in __call__
+    await self.app(scope, receive, sender)
+/usr/local/lib/python3.11/site-packages/fastapi/middleware/asyncexitstack.py:20: in __call__
+    raise e
+/usr/local/lib/python3.11/site-packages/fastapi/middleware/asyncexitstack.py:17: in __call__
+    await self.app(scope, receive, send)
+/usr/local/lib/python3.11/site-packages/starlette/routing.py:718: in __call__
+    await route.handle(scope, receive, send)
+/usr/local/lib/python3.11/site-packages/starlette/routing.py:276: in handle
+    await self.app(scope, receive, send)
+/usr/local/lib/python3.11/site-packages/starlette/routing.py:66: in app
+    response = await func(request)
+/usr/local/lib/python3.11/site-packages/fastapi/routing.py:291: in app
+    content = await serialize_response(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    async def serialize_response(
+        *,
+        field: Optional[ModelField] = None,
+        response_content: Any,
+        include: Optional[IncEx] = None,
+        exclude: Optional[IncEx] = None,
+        by_alias: bool = True,
+        exclude_unset: bool = False,
+        exclude_defaults: bool = False,
+        exclude_none: bool = False,
+        is_coroutine: bool = True,
+    ) -> Any:
+        if field:
+            errors = []
+            if not hasattr(field, "serialize"):
+                # pydantic v1
+                response_content = _prepare_response_content(
+                    response_content,
+                    exclude_unset=exclude_unset,
+                    exclude_defaults=exclude_defaults,
+                    exclude_none=exclude_none,
+                )
+            if is_coroutine:
+                value, errors_ = field.validate(response_content, {}, loc=("response",))
+            else:
+                value, errors_ = await run_in_threadpool(
+                    field.validate, response_content, {}, loc=("response",)
+                )
+            if isinstance(errors_, list):
+                errors.extend(errors_)
+            elif errors_:
+                errors.append(errors_)
+            if errors:
+>               raise ResponseValidationError(
+                    errors=_normalize_errors(errors), body=response_content
+                )
+E               fastapi.exceptions.ResponseValidationError
+
+/usr/local/lib/python3.11/site-packages/fastapi/routing.py:154: ResponseValidationError
+_______________ TestEdgeCases.test_special_characters_in_content _______________
+
+self = <app.tests.api.api_v1.test_sessions.TestEdgeCases object at 0xf01e0e15bed0>
+client = <starlette.testclient.TestClient object at 0xf01e0e313410>
+
+    def test_special_characters_in_content(self, client: TestClient):
+        """Test message with special characters"""
+        # Create a session
+        create_response = client.post(
+            "/api/v1/sessions",
+            json={"session_user": "test_user"}
+        )
+        session_id = create_response.json()["session_id"]
+    
+        # Add message with special characters
+        special_content = "Hello! @#$%^&*()_+-=[]{}|;':\",./<>?`~"
+>       response = client.post(
+            f"/api/v1/sessions/{session_id}/messages",
+            json={"role": "user", "content": special_content}
+        )
+
+app/tests/api/api_v1/test_sessions.py:339: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.11/site-packages/starlette/testclient.py:590: in post
+    return super().post(
+/usr/local/lib/python3.11/site-packages/httpx/_client.py:1132: in post
+    return self.request(
+/usr/local/lib/python3.11/site-packages/starlette/testclient.py:465: in request
+    return super().request(
+/usr/local/lib/python3.11/site-packages/httpx/_client.py:814: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+/usr/local/lib/python3.11/site-packages/httpx/_client.py:901: in send
+    response = self._send_handling_auth(
+/usr/local/lib/python3.11/site-packages/httpx/_client.py:929: in _send_handling_auth
+    response = self._send_handling_redirects(
+/usr/local/lib/python3.11/site-packages/httpx/_client.py:966: in _send_handling_redirects
+    response = self._send_single_request(request)
+/usr/local/lib/python3.11/site-packages/httpx/_client.py:1002: in _send_single_request
+    response = transport.handle_request(request)
+/usr/local/lib/python3.11/site-packages/starlette/testclient.py:342: in handle_request
+    raise exc
+/usr/local/lib/python3.11/site-packages/starlette/testclient.py:339: in handle_request
+    portal.call(self.app, scope, receive, send)
+/usr/local/lib/python3.11/site-packages/anyio/from_thread.py:277: in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+/usr/local/lib/python3.11/concurrent/futures/_base.py:456: in result
+    return self.__get_result()
+/usr/local/lib/python3.11/concurrent/futures/_base.py:401: in __get_result
+    raise self._exception
+/usr/local/lib/python3.11/site-packages/anyio/from_thread.py:217: in _call_func
+    retval = await retval
+/usr/local/lib/python3.11/site-packages/fastapi/applications.py:289: in __call__
+    await super().__call__(scope, receive, send)
+/usr/local/lib/python3.11/site-packages/starlette/applications.py:122: in __call__
+    await self.middleware_stack(scope, receive, send)
+/usr/local/lib/python3.11/site-packages/starlette/middleware/errors.py:184: in __call__
+    raise exc
+/usr/local/lib/python3.11/site-packages/starlette/middleware/errors.py:162: in __call__
+    await self.app(scope, receive, _send)
+/usr/local/lib/python3.11/site-packages/starlette/middleware/cors.py:83: in __call__
+    await self.app(scope, receive, send)
+/usr/local/lib/python3.11/site-packages/starlette/middleware/exceptions.py:79: in __call__
+    raise exc
+/usr/local/lib/python3.11/site-packages/starlette/middleware/exceptions.py:68: in __call__
+    await self.app(scope, receive, sender)
+/usr/local/lib/python3.11/site-packages/fastapi/middleware/asyncexitstack.py:20: in __call__
+    raise e
+/usr/local/lib/python3.11/site-packages/fastapi/middleware/asyncexitstack.py:17: in __call__
+    await self.app(scope, receive, send)
+/usr/local/lib/python3.11/site-packages/starlette/routing.py:718: in __call__
+    await route.handle(scope, receive, send)
+/usr/local/lib/python3.11/site-packages/starlette/routing.py:276: in handle
+    await self.app(scope, receive, send)
+/usr/local/lib/python3.11/site-packages/starlette/routing.py:66: in app
+    response = await func(request)
+/usr/local/lib/python3.11/site-packages/fastapi/routing.py:291: in app
+    content = await serialize_response(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    async def serialize_response(
+        *,
+        field: Optional[ModelField] = None,
+        response_content: Any,
+        include: Optional[IncEx] = None,
+        exclude: Optional[IncEx] = None,
+        by_alias: bool = True,
+        exclude_unset: bool = False,
+        exclude_defaults: bool = False,
+        exclude_none: bool = False,
+        is_coroutine: bool = True,
+    ) -> Any:
+        if field:
+            errors = []
+            if not hasattr(field, "serialize"):
+                # pydantic v1
+                response_content = _prepare_response_content(
+                    response_content,
+                    exclude_unset=exclude_unset,
+                    exclude_defaults=exclude_defaults,
+                    exclude_none=exclude_none,
+                )
+            if is_coroutine:
+                value, errors_ = field.validate(response_content, {}, loc=("response",))
+            else:
+                value, errors_ = await run_in_threadpool(
+                    field.validate, response_content, {}, loc=("response",)
+                )
+            if isinstance(errors_, list):
+                errors.extend(errors_)
+            elif errors_:
+                errors.append(errors_)
+            if errors:
+>               raise ResponseValidationError(
+                    errors=_normalize_errors(errors), body=response_content
+                )
+E               fastapi.exceptions.ResponseValidationError
+
+/usr/local/lib/python3.11/site-packages/fastapi/routing.py:154: ResponseValidationError
+___________________ TestChatMessage.test_valid_chat_message ____________________
+
+self = <test_chat_message.TestChatMessage object at 0xf01e0e2dc210>
+
+    def test_valid_chat_message(self):
+        """Test valid chat message creation"""
+        message = ChatMessage(
+            role="user",
+            content="Hello, world!"
+        )
+        assert message.role == "user"
+        assert message.content == "Hello, world!"
+>       assert isinstance(message.timestamp, datetime)
+
+app/tests/schema/test_chat_message.py:18: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = ChatMessage(role='user', content='Hello, world!'), item = 'timestamp'
+
+    def __getattr__(self, item: str) -> Any:
+        private_attributes = object.__getattribute__(self, '__private_attributes__')
+        if item in private_attributes:
+            attribute = private_attributes[item]
+            if hasattr(attribute, '__get__'):
+                return attribute.__get__(self, type(self))  # type: ignore
+    
+            try:
+                # Note: self.__pydantic_private__ cannot be None if self.__private_attributes__ has items
+                return self.__pydantic_private__[item]  # type: ignore
+            except KeyError as exc:
+                raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}') from exc
+        else:
+            # `__pydantic_extra__` can fail to be set if the model is not yet fully initialized.
+            # See `BaseModel.__repr_args__` for more details
+            try:
+                pydantic_extra = object.__getattribute__(self, '__pydantic_extra__')
+            except AttributeError:
+                pydantic_extra = None
+    
+            if pydantic_extra:
+                try:
+                    return pydantic_extra[item]
+                except KeyError as exc:
+                    raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}') from exc
+            else:
+                if hasattr(self.__class__, item):
+                    return super().__getattribute__(item)  # Raises AttributeError if appropriate
+                else:
+                    # this is the current error
+>                   raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+E                   AttributeError: 'ChatMessage' object has no attribute 'timestamp'
+
+/usr/local/lib/python3.11/site-packages/pydantic/main.py:828: AttributeError
+____________________ TestChatMessage.test_custom_timestamp _____________________
+
+self = <test_chat_message.TestChatMessage object at 0xf01e0e2dc910>
+
+    def test_custom_timestamp(self):
+        """Test custom timestamp"""
+        custom_time = datetime(2025, 1, 27, 10, 30, 0)
+        message = ChatMessage(
+            role="user",
+            content="Hello"
+        )
+>       assert message.timestamp == custom_time
+
+app/tests/schema/test_chat_message.py:74: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = ChatMessage(role='user', content='Hello'), item = 'timestamp'
+
+    def __getattr__(self, item: str) -> Any:
+        private_attributes = object.__getattribute__(self, '__private_attributes__')
+        if item in private_attributes:
+            attribute = private_attributes[item]
+            if hasattr(attribute, '__get__'):
+                return attribute.__get__(self, type(self))  # type: ignore
+    
+            try:
+                # Note: self.__pydantic_private__ cannot be None if self.__private_attributes__ has items
+                return self.__pydantic_private__[item]  # type: ignore
+            except KeyError as exc:
+                raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}') from exc
+        else:
+            # `__pydantic_extra__` can fail to be set if the model is not yet fully initialized.
+            # See `BaseModel.__repr_args__` for more details
+            try:
+                pydantic_extra = object.__getattribute__(self, '__pydantic_extra__')
+            except AttributeError:
+                pydantic_extra = None
+    
+            if pydantic_extra:
+                try:
+                    return pydantic_extra[item]
+                except KeyError as exc:
+                    raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}') from exc
+            else:
+                if hasattr(self.__class__, item):
+                    return super().__getattribute__(item)  # Raises AttributeError if appropriate
+                else:
+                    # this is the current error
+>                   raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+E                   AttributeError: 'ChatMessage' object has no attribute 'timestamp'
+
+/usr/local/lib/python3.11/site-packages/pydantic/main.py:828: AttributeError
+_____________________ TestSessionAPI.test_get_all_sessions _____________________
+
+self = <app.tests.api.api_v1.test_sessions.TestSessionAPI object at 0xf01e0e1849d0>
+client = <starlette.testclient.TestClient object at 0xf01e0cae2bd0>
+
+    def test_get_all_sessions(self, client: TestClient):
+        """Test getting all sessions"""
+        # Create multiple sessions
+        client.post("/api/v1/sessions", json={"session_user": "user1"})
+        client.post("/api/v1/sessions", json={"session_user": "user2"})
+    
+        response = client.get("/api/v1/sessions")
+    
+        assert response.status_code == 200
+        data = response.json()
+>       assert len(data) == 2
+E       AssertionError: assert 27 == 2
+E        +  where 27 = len([{'created_at': '2025-09-17T07:37:27.224399Z', 'session_id': 1, 'session_user': 'test_user'}, {'created_at': '2025-09-17T07:37:27.226390Z', 'session_id': 2, 'session_user': 'user1'}, {'created_at': '2025-09-17T07:37:27.227650Z', 'session_id': 3, 'session_user': 'user2'}, {'created_at': '2025-09-17T07:37:27.252232Z', 'session_id': 4, 'session_user': 'user0'}, {'created_at': '2025-09-17T07:37:27.253471Z', 'session_id': 5, 'session_user': 'user1'}, {'created_at': '2025-09-17T07:37:27.254584Z', 'session_id': 6, 'session_user': 'user2'}, ...])
+
+app/tests/api/api_v1/test_sessions.py:33: AssertionError
+=============================== warnings summary ===============================
+app/db/base_class.py:6
+  /app/app/db/base_class.py:6: MovedIn20Warning: The ``as_declarative()`` function is now available as sqlalchemy.orm.as_declarative() (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    @as_declarative()
+
+../usr/local/lib/python3.11/site-packages/passlib/utils/__init__.py:854
+  /usr/local/lib/python3.11/site-packages/passlib/utils/__init__.py:854: DeprecationWarning: 'crypt' is deprecated and slated for removal in Python 3.13
+    from crypt import crypt as _crypt
+
+app/tests/api/api_v1/test_sessions.py::TestChatMessageAPI::test_add_message_success
+app/tests/api/api_v1/test_sessions.py::TestChatMessageAPI::test_get_messages_success
+app/tests/api/api_v1/test_sessions.py::TestChatMessageAPI::test_content_normalization
+app/tests/api/api_v1/test_sessions.py::TestEdgeCases::test_large_message_content
+app/tests/api/api_v1/test_sessions.py::TestEdgeCases::test_special_characters_in_content
+  /usr/local/lib/python3.11/site-packages/pydantic/main.py:1087: PydanticDeprecatedSince20: The `dict` method is deprecated; use `model_dump` instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.8/migration/
+    warnings.warn('The `dict` method is deprecated; use `model_dump` instead.', category=PydanticDeprecatedSince20)
+
+app/tests/crud/test_item.py::test_delete_item
+  /app/app/crud/base.py:63: LegacyAPIWarning: The Query.get() method is considered legacy as of the 1.x series of SQLAlchemy and becomes a legacy construct in 2.0. The method is now available as Session.get() (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    obj = db.query(self.model).get(id)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+
+---------- coverage: platform linux, python 3.11.13-final-0 ----------
+Name                                    Stmts   Miss  Cover   Missing
+---------------------------------------------------------------------
+app/__init__.py                             0      0   100%
+app/api/__init__.py                         0      0   100%
+app/api/api_v1/__init__.py                  0      0   100%
+app/api/api_v1/api.py                       8      0   100%
+app/api/api_v1/endpoints/__init__.py        0      0   100%
+app/api/api_v1/endpoints/items.py          42     20    52%   22-28, 56-62, 77, 79, 93-99
+app/api/api_v1/endpoints/login.py          47     21    55%   33, 35, 58-69, 81-96
+app/api/api_v1/endpoints/sessions.py       38      0   100%
+app/api/api_v1/endpoints/users.py          63     26    59%   48, 66-75, 100-113, 127, 129, 146-153
+app/api/api_v1/endpoints/utils.py          11      2    82%   22-23
+app/api/deps.py                            34      4    88%   35-36, 42, 50
+app/backend_pre_start.py                   22     22     0%   1-38
+app/core/__init__.py                        0      0   100%
+app/core/config.py                         65      5    92%   27, 30, 44, 53, 68
+app/core/security.py                       18      1    94%   21
+app/crud/__init__.py                        2      0   100%
+app/crud/base.py                           39      6    85%   35-40
+app/crud/crud_item.py                      17      1    94%   25
+app/crud/crud_user.py                      36      2    94%   31, 45
+app/db/__init__.py                          0      0   100%
+app/db/base.py                              3      3     0%   3-5
+app/db/base_class.py                        9      0   100%
+app/db/init_db.py                           9      9     0%   1-26
+app/db/session.py                           5      0   100%
+app/initial_data.py                        14     14     0%   1-23
+app/main.py                                 8      0   100%
+app/models/__init__.py                      2      0   100%
+app/models/item.py                         12      1    92%   9
+app/models/user.py                         14      1    93%   9
+app/schemas/__init__.py                     6      0   100%
+app/schemas/chat_message.py                14      0   100%
+app/schemas/item.py                        18      0   100%
+app/schemas/msg.py                          3      0   100%
+app/schemas/session.py                     26      1    96%   23
+app/schemas/token.py                        7      0   100%
+app/schemas/user.py                        19      0   100%
+app/tests/__init__.py                       0      0   100%
+app/tests/api/__init__.py                   0      0   100%
+app/tests/api/api_v1/__init__.py            0      0   100%
+app/tests/api/api_v1/test_items.py         22      0   100%
+app/tests/api/api_v1/test_login.py         15      0   100%
+app/tests/api/api_v1/test_sessions.py     151     25    83%   34-35, 125-129, 228-242, 282-284, 324-326, 344-346
+app/tests/api/api_v1/test_users.py         73      0   100%
+app/tests/conftest.py                      28      2    93%   39, 46
+app/tests/crud/__init__.py                  0      0   100%
+app/tests/crud/test_item.py                52      0   100%
+app/tests/crud/test_user.py                75      0   100%
+app/tests/schema/test_chat_message.py      48      0   100%
+app/tests/settings/test_settings.py        35      0   100%
+app/tests/utils/__init__.py                 0      0   100%
+app/tests/utils/item.py                    14      0   100%
+app/tests/utils/user.py                    30      2    93%   44-45
+app/tests/utils/utils.py                   18      0   100%
+app/utils.py                               54     40    26%   19-33, 37-41, 50-56, 71-76, 91-98, 102-106
+---------------------------------------------------------------------
+TOTAL                                    1226    208    83%
+
+=========================== short test summary info ============================
+FAILED app/tests/api/api_v1/test_sessions.py::TestSessionAPI::test_get_all_sessions
+FAILED app/tests/api/api_v1/test_sessions.py::TestSessionAPI::test_get_sessions_with_pagination
+FAILED app/tests/api/api_v1/test_sessions.py::TestChatMessageAPI::test_add_message_success
+FAILED app/tests/api/api_v1/test_sessions.py::TestChatMessageAPI::test_get_messages_success
+FAILED app/tests/api/api_v1/test_sessions.py::TestChatMessageAPI::test_content_normalization
+FAILED app/tests/api/api_v1/test_sessions.py::TestEdgeCases::test_large_message_content
+FAILED app/tests/api/api_v1/test_sessions.py::TestEdgeCases::test_special_characters_in_content
+FAILED app/tests/schema/test_chat_message.py::TestChatMessage::test_valid_chat_message
+FAILED app/tests/schema/test_chat_message.py::TestChatMessage::test_custom_timestamp
+FAILED app/tests/api/api_v1/test_sessions.py::TestSessionAPI::test_get_all_sessions
+================== 10 failed, 50 passed, 8 warnings in 7.05s ===================
